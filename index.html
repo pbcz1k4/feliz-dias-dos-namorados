@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#FDF4EF" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Para Julianna 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --offwhite:#FDF4EF;
+    --offwhite-2:#FBEAE2;
+    --pink:#FF6B9D;
+    --pink-soft:#FFC9DE;
+    --pink-deep:#F4538A;
+    --red:#E63946;
+    --red-deep:#D62839;
+    --ink:#7A3B4A;
+    --cream:#FFFBF8;
+    --safe-t:env(safe-area-inset-top,0px);
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:'Quicksand',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:
+      radial-gradient(120% 80% at 50% -10%, var(--pink-soft) 0%, transparent 55%),
+      radial-gradient(100% 60% at 50% 110%, #FFE3EE 0%, transparent 60%),
+      linear-gradient(180deg, var(--offwhite) 0%, var(--offwhite-2) 100%);
+    color:var(--ink);
+    overflow:hidden;
+    position:fixed;
+    inset:0;
+    width:100%;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overscroll-behavior:none;
+    touch-action:none;
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    height:100dvh;
+    height:100svh;
+    overflow:hidden;
+  }
+
+  /* ---------- floating hearts / cats background ---------- */
+  .floaties{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .floaty{
+    position:absolute;
+    bottom:-12vh;
+    font-size:1.6rem;
+    opacity:0;
+    animation:rise linear infinite;
+    filter:drop-shadow(0 4px 8px rgba(244,83,138,.18));
+    will-change:transform,opacity;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0deg) scale(.9);opacity:0;}
+    12%{opacity:.9;}
+    85%{opacity:.85;}
+    100%{transform:translateY(-118vh) rotate(28deg) scale(1.05);opacity:0;}
+  }
+
+  /* ---------- intro / gift screen ---------- */
+  .screen{
+    position:absolute;inset:0;z-index:5;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:calc(var(--safe-t) + 28px) 26px calc(var(--safe-b) + 34px);
+    text-align:center;
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .screen.hide{opacity:0;transform:scale(1.06);pointer-events:none;}
+
+  .kicker{
+    font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--pink-deep);font-weight:600;margin-bottom:14px;opacity:.85;
+  }
+
+  .gift{
+    position:relative;width:148px;height:148px;margin:6px auto 28px;
+    display:grid;place-items:center;cursor:pointer;
+    animation:breathe 3.4s ease-in-out infinite;
+  }
+  .gift .halo{
+    position:absolute;inset:-22%;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,107,157,.38) 0%, transparent 68%);
+    animation:pulse 3.4s ease-in-out infinite;
+  }
+  .gift .core{
+    font-size:108px;line-height:1;
+    filter:drop-shadow(0 10px 22px rgba(230,57,70,.32));
+    animation:beat 1.6s ease-in-out infinite;
+  }
+  .gift .cat{position:absolute;font-size:38px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12));}
+  .gift .cat.l{left:-14px;bottom:2px;transform:rotate(-14deg);}
+  .gift .cat.r{right:-14px;top:6px;transform:rotate(12deg);}
+
+  @keyframes beat{0%,100%{transform:scale(1);}25%{transform:scale(1.12);}40%{transform:scale(1);}60%{transform:scale(1.08);}}
+  @keyframes breathe{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  @keyframes pulse{0%,100%{transform:scale(.92);opacity:.7;}50%{transform:scale(1.12);opacity:1;}}
+
+  h1{
+    font-family:'Playfair Display',serif;font-weight:600;
+    font-size:clamp(2.4rem,12vw,3.4rem);line-height:1.04;color:var(--red-deep);
+    margin-bottom:6px;
+  }
+  h1 .name{
+    display:block;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(3.2rem,17vw,4.6rem);color:var(--pink-deep);
+    line-height:1;margin-top:2px;
+    text-shadow:0 6px 18px rgba(244,83,138,.22);
+  }
+  .sub{
+    margin:18px auto 0;max-width:300px;font-size:1.02rem;line-height:1.55;
+    color:var(--ink);opacity:.9;font-weight:500;
+  }
+
+  .open-btn{
+    margin-top:34px;border:none;cursor:pointer;
+    font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.06rem;
+    color:#fff;padding:17px 40px;border-radius:999px;
+    background:linear-gradient(135deg, var(--pink) 0%, var(--red) 100%);
+    box-shadow:0 12px 28px rgba(230,57,70,.34), inset 0 1px 0 rgba(255,255,255,.35);
+    display:inline-flex;align-items:center;gap:10px;
+    animation:btnpulse 2.2s ease-in-out infinite;
+    transition:transform .15s ease;
+  }
+  .open-btn:active{transform:scale(.95);}
+  @keyframes btnpulse{0%,100%{box-shadow:0 12px 28px rgba(230,57,70,.34), inset 0 1px 0 rgba(255,255,255,.35);}50%{box-shadow:0 14px 38px rgba(230,57,70,.5), inset 0 1px 0 rgba(255,255,255,.45);}}
+
+  .hint{margin-top:16px;font-size:.82rem;color:var(--pink-deep);opacity:.8;font-weight:600;letter-spacing:.04em;}
+
+  /* ---------- video screen ---------- */
+  .player{
+    position:absolute;inset:0;z-index:8;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:calc(var(--safe-t) + 14px) 14px calc(var(--safe-b) + 14px);
+    opacity:0;transform:scale(.96);pointer-events:none;
+    transition:opacity .7s ease .15s, transform .7s cubic-bezier(.2,.8,.2,1) .15s;
+  }
+  .player.show{opacity:1;transform:scale(1);pointer-events:auto;}
+
+  .frame{
+    position:relative;width:100%;max-width:430px;
+    border-radius:30px;overflow:hidden;
+    background:#1c1015;
+    box-shadow:0 22px 60px rgba(214,40,57,.32), 0 0 0 6px rgba(255,255,255,.7), 0 0 0 9px var(--pink-soft);
+    flex:1 1 auto;min-height:0;display:flex;
+  }
+  video{
+    width:100%;height:100%;object-fit:contain;display:block;background:#1c1015;
+  }
+
+  .caption{
+    margin-top:18px;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:1.7rem;color:var(--pink-deep);display:flex;align-items:center;gap:8px;
+    text-shadow:0 4px 12px rgba(244,83,138,.18);
+  }
+
+  .controls{display:flex;gap:12px;margin-top:14px;}
+  .ctrl{
+    border:none;cursor:pointer;font-family:'Quicksand',sans-serif;font-weight:700;
+    font-size:.92rem;color:var(--red-deep);background:var(--cream);
+    padding:11px 20px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;
+    box-shadow:0 6px 16px rgba(230,57,70,.16), inset 0 1px 0 #fff;
+    transition:transform .15s ease;
+  }
+  .ctrl:active{transform:scale(.94);}
+
+  /* tap-to-unmute fallback badge (only if autoplay-with-sound was blocked) */
+  .unmute{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    z-index:9;background:rgba(28,16,21,.82);color:#fff;border:none;
+    padding:12px 22px;border-radius:999px;font-family:'Quicksand';font-weight:700;
+    display:none;align-items:center;gap:8px;font-size:.95rem;
+    box-shadow:0 8px 22px rgba(0,0,0,.3);backdrop-filter:blur(6px);
+  }
+  .unmute.show{display:inline-flex;animation:btnpulse 2s ease-in-out infinite;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="floaties" id="floaties" aria-hidden="true"></div>
+
+    <!-- INTRO / GIFT -->
+    <section class="screen" id="intro">
+      <p class="kicker">Feliz Dia dos Namorados</p>
+      <div class="gift" id="gift" role="button" aria-label="Abrir surpresa">
+        <span class="halo"></span>
+        <span class="cat l">🐱</span>
+        <span class="core">💝</span>
+        <span class="cat r">😻</span>
+      </div>
+      <h1>Uma surpresa pra você<span class="name">Julianna</span></h1>
+      <p class="sub">Fiz algo só nosso 💕 Toque para abrir e assistir com som.</p>
+      <button class="open-btn" id="openBtn">▶ Toque para abrir 💖</button>
+      <p class="hint">🐈 com carinho, pra você 🐈‍⬛</p>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="player" id="player">
+      <div class="frame">
+        <video id="vid" playsinline webkit-playsinline preload="auto" src="video.mp4"></video>
+      </div>
+      <div class="caption">Eu &amp; Você 💗 Julianna</div>
+      <div class="controls">
+        <button class="ctrl" id="replay">↺ Repetir</button>
+        <button class="ctrl" id="back">💕 Voltar</button>
+      </div>
+      <button class="unmute" id="unmute">🔊 Toque para o som</button>
+    </section>
+  </div>
+
+<script>
+  // ---- floating hearts + cats ----
+  (function(){
+    var icons=['💕','💖','💗','❤️','🩷','🐱','😻','🐈','💝','🌸'];
+    var box=document.getElementById('floaties');
+    var N = 18;
+    for(var i=0;i<N;i++){
+      var s=document.createElement('span');
+      s.className='floaty';
+      s.textContent=icons[Math.floor(Math.random()*icons.length)];
+      s.style.left=(Math.random()*100)+'%';
+      var dur=(7+Math.random()*8);
+      s.style.animationDuration=dur+'s';
+      s.style.animationDelay=(-Math.random()*dur)+'s';
+      s.style.fontSize=(1.1+Math.random()*1.6)+'rem';
+      box.appendChild(s);
+    }
+  })();
+
+  // ---- gift -> video ----
+  var intro=document.getElementById('intro');
+  var player=document.getElementById('player');
+  var vid=document.getElementById('vid');
+  var unmute=document.getElementById('unmute');
+
+  function openVideo(){
+    intro.classList.add('hide');
+    player.classList.add('show');
+    vid.muted=false;
+    vid.volume=1;
+    var p=vid.play();
+    if(p && p.catch){
+      p.catch(function(){
+        // iOS blocked sound for some reason — fall back to muted autoplay + unmute badge
+        vid.muted=true;
+        vid.play();
+        unmute.classList.add('show');
+      });
+    }
+  }
+
+  document.getElementById('openBtn').addEventListener('click',openVideo);
+  document.getElementById('gift').addEventListener('click',openVideo);
+
+  unmute.addEventListener('click',function(){
+    vid.muted=false;vid.volume=1;
+    unmute.classList.remove('show');
+  });
+
+  document.getElementById('replay').addEventListener('click',function(){
+    vid.currentTime=0;vid.muted=false;vid.play();
+  });
+
+  document.getElementById('back').addEventListener('click',function(){
+    vid.pause();
+    player.classList.remove('show');
+    intro.classList.remove('hide');
+  });
+</script>
+</body>
+</html>
