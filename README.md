@@ -1,5 +1,13 @@
 # Feliz Dia dos Namorados 💕
 
-Site romantico para a Julianna — otimizado para iPhone.
+Site romântico para a **Julianna** — otimizado para iPhone.
 
-Feito com carinho.
+## 👉 Acesse aqui
+
+### 🔗 https://pbcz1k4.github.io/feliz-dias-dos-namorados/
+
+> 📱 Melhor experiência no celular. Toque em **"Abrir"** e assista com som. 🔊
+
+---
+
+Feito com muito carinho 🐱💗
